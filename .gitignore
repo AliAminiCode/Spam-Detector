@@ -25,6 +25,7 @@ venv/
 # Temporary files
 *.log
 *.tmp
+.pytest_cache/
 
 # Project-specific files (to ignore versions and version data)
 icon.ico

@@ -1,49 +1,33 @@
-# Author: Ali Amini |----> aliamini9728@gmail.com
+# Author: Ali Amini |----> GitHub: https://github.com/AliAminiCode
 
 import flet as ft
-import joblib
-import nltk
-from nltk.corpus import stopwords
-from nltk.stem import PorterStemmer
 import os
+import sys
+
+import preprocessing
+from model_loader import load_resources
 
 
-# ===============================
-# NOTE FOR DEVELOPERS:
-# Instead of downloading NLTK data every time (stopwords, punkt, etc.),
-# you can download them once and keep them in a local folder (e.g., ./nltk_data).
-# Then, set the NLTK_DATA environment variable or use nltk.data.path.append("path").
-#
-# Later in your code:
-#   import nltk
-#   nltk.data.path.append('nltk_data')
-#
-# This way, new developers won’t need to redownload data on every machine.
-# ===============================
+def get_base_path():
+    if getattr(sys, 'frozen', False):
+        return sys._MEIPASS
+    return os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
-error_message = None
-try:
-    model = joblib.load(os.path.join(os.path.dirname(__file__), '..', 'models', 'spam_model.pkl'))
-    vectorizer = joblib.load(os.path.join(os.path.dirname(__file__), '..', 'models', 'vectorizer.pkl'))
-except Exception as e:
-    error_message = f"Error: {str(e)}"
-
-try:
-    nltk.download('stopwords')
-    nltk.download('punkt_tab')
-    stemmer = PorterStemmer()
-    stop_words = set(stopwords.words('english'))
-except Exception as download_err:
-    error_message = f"Failed to download NLTK data: {str(download_err)}. Please connect to the internet and restart the app."
-else:
-    error_message = None
+base_path = get_base_path()
+preprocessing.nltk.data.path.append(os.path.join(base_path, 'nltk_data'))
+model, vectorizer, error_message = load_resources(base_path)
 
 
-def preprocess_text(text):
-    words = nltk.word_tokenize(text.lower())
-    words = [stemmer.stem(word) for word in words if word.isalnum() and word not in stop_words]
-    return ' '.join(words)
+def result_row(icon, color, text):
+    return ft.Row(
+        [
+            ft.Icon(icon, color=color, size=28),
+            ft.Text(text, size=24, weight=ft.FontWeight.BOLD, color=color)
+        ],
+        alignment=ft.MainAxisAlignment.CENTER
+    )
+
 
 def main(page: ft.Page):
     page.title = "Spam Detector"
@@ -100,33 +84,13 @@ def main(page: ft.Page):
             ]
         else:
             try:
-                processed = preprocess_text(message)
+                processed = preprocessing.preprocess_text(message)
                 vectorized = vectorizer.transform([processed])
                 prediction = model.predict(vectorized)[0]
                 if prediction == 1:
-                    message_display.controls = [
-                        ft.Row([
-                            ft.Icon(ft.Icons.DANGEROUS, color=ft.Colors.RED, size=28),
-                            ft.Text(
-                                "SPAM",
-                                size=24,
-                                weight=ft.FontWeight.BOLD,
-                                color=ft.Colors.RED
-                            )
-                        ], alignment=ft.MainAxisAlignment.CENTER)
-                    ]
+                    message_display.controls = [result_row(ft.Icons.DANGEROUS, ft.Colors.RED, "SPAM")]
                 else:
-                    message_display.controls = [
-                        ft.Row([
-                            ft.Icon(ft.Icons.CHECK_CIRCLE, color=ft.Colors.GREEN, size=28),
-                            ft.Text(
-                                "HAM",
-                                size=24,
-                                weight=ft.FontWeight.BOLD,
-                                color=ft.Colors.GREEN
-                            )
-                        ], alignment=ft.MainAxisAlignment.CENTER)
-                    ]
+                    message_display.controls = [result_row(ft.Icons.CHECK_CIRCLE, ft.Colors.GREEN, "HAM")]
             except Exception as e:
                 message_display.controls = [
                     ft.Row([
@@ -179,14 +143,42 @@ def main(page: ft.Page):
         spacing=0
     )
 
-
     footer = ft.Container(
-        content=ft.Text(
-            "Developed by Ali Amini | Powered by Flet",
-            color=ft.Colors.BLUE_100,
-            size=12,
-            text_align=ft.TextAlign.CENTER,
-            weight=ft.FontWeight.BOLD
+        content=ft.Row(
+            controls=[
+                ft.Text(
+                    spans=[
+                        ft.TextSpan(
+                            "Developed by ",
+                            ft.TextStyle(
+                                color=ft.Colors.BLUE_200,
+                                weight=ft.FontWeight.BOLD,
+                                decoration=ft.TextDecoration.UNDERLINE,
+                            ),
+                        ),
+                        ft.TextSpan(
+                            "Ali Amini",
+                            ft.TextStyle(
+                                color=ft.Colors.BLUE_200,
+                                weight=ft.FontWeight.BOLD,
+                                decoration=ft.TextDecoration.UNDERLINE,
+                            ),
+                            url="https://github.com/AliAminiCode",
+                        ),
+                        ft.TextSpan(
+                            " | Powered by Flet",
+                            ft.TextStyle(
+                                color=ft.Colors.BLUE_200,
+                                weight=ft.FontWeight.BOLD,
+                                decoration=ft.TextDecoration.UNDERLINE,
+                            ),
+                        ),
+                    ],
+                    size=12,
+                    text_align=ft.TextAlign.CENTER,
+                ),
+            ],
+            alignment=ft.MainAxisAlignment.CENTER,
         ),
         bgcolor=ft.Colors.BLUE_GREY_900,
         padding=6,
@@ -194,11 +186,11 @@ def main(page: ft.Page):
         left=0,
         right=0,
         alignment=ft.alignment.bottom_center,
-        border=ft.border.only(top=ft.border.BorderSide(1, ft.Colors.BLUE_GREY))
+        border=ft.border.only(top=ft.border.BorderSide(1, ft.Colors.BLUE_GREY)),
     )
 
     page.add(main_column)
     page.overlay.append(footer)
-    page.add(main_column)
+    page.update()
 
 ft.app(target=main)
