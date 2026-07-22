@@ -79,8 +79,7 @@ Check out Spam-Detector in action:
 </div>
 
 ## Download Executable
-
-Try the standalone executable, which runs completely offline without needing an internet connection: 
+Try the standalone executable, which runs completely offline without needing an internet connection:
 
 [![Download Exe](https://img.shields.io/badge/Download-Exe-blue?style=for-the-badge&logo=windows)](https://github.com/AliAminiCode/Spam-Detector/releases/tag/exe-v1.0)
 
