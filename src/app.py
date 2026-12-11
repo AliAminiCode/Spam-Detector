@@ -7,6 +7,11 @@ import sys
 import preprocessing
 from model_loader import load_resources
 
+# Filled in by init_resources() when the app starts.
+model = None
+vectorizer = None
+error_message = None
+
 
 def get_base_path():
     if getattr(sys, 'frozen', False):
@@ -14,16 +19,18 @@ def get_base_path():
     return os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
-base_path = get_base_path()
-preprocessing.nltk.data.path.append(os.path.join(base_path, 'nltk_data'))
-model, vectorizer, error_message = load_resources(base_path)
+def init_resources():
+    global model, vectorizer, error_message
+    base_path = get_base_path()
+    preprocessing.add_nltk_path(os.path.join(base_path, 'nltk_data'))
+    model, vectorizer, error_message = load_resources(base_path)
 
 
-def result_row(icon, color, text):
+def result_row(icon, color, text, text_size=24, icon_size=28):
     return ft.Row(
         [
-            ft.Icon(icon, color=color, size=28),
-            ft.Text(text, size=24, weight=ft.FontWeight.BOLD, color=color)
+            ft.Icon(icon, color=color, size=icon_size),
+            ft.Text(text, size=text_size, weight=ft.FontWeight.BOLD, color=color)
         ],
         alignment=ft.MainAxisAlignment.CENTER
     )
@@ -72,15 +79,7 @@ def main(page: ft.Page):
         message = input_field.value.strip()
         if not message:
             message_display.controls = [
-                ft.Row([
-                    ft.Icon(ft.Icons.WARNING, color=ft.Colors.ORANGE, size=24),
-                    ft.Text(
-                        "Please enter a message!",
-                        size=20,
-                        weight=ft.FontWeight.BOLD,
-                        color=ft.Colors.ORANGE
-                    )
-                ], alignment=ft.MainAxisAlignment.CENTER)
+                result_row(ft.Icons.WARNING, ft.Colors.ORANGE, "Please enter a message!", text_size=20, icon_size=24)
             ]
         else:
             try:
@@ -93,15 +92,7 @@ def main(page: ft.Page):
                     message_display.controls = [result_row(ft.Icons.CHECK_CIRCLE, ft.Colors.GREEN, "HAM")]
             except Exception as e:
                 message_display.controls = [
-                    ft.Row([
-                        ft.Icon(ft.Icons.ERROR, color=ft.Colors.RED, size=24),
-                        ft.Text(
-                            f"Prediction error: {str(e)}",
-                            size=24,
-                            weight=ft.FontWeight.BOLD,
-                            color=ft.Colors.RED
-                        )
-                    ], alignment=ft.MainAxisAlignment.CENTER)
+                    result_row(ft.Icons.ERROR, ft.Colors.RED, f"Prediction error: {str(e)}", icon_size=24)
                 ]
         page.update()
 
@@ -193,4 +184,7 @@ def main(page: ft.Page):
     page.overlay.append(footer)
     page.update()
 
-ft.app(target=main)
+
+if __name__ == "__main__":
+    init_resources()
+    ft.app(target=main)

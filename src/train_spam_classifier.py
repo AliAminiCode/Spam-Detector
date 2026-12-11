@@ -17,6 +17,12 @@ from xgboost import XGBClassifier
 
 import preprocessing
 
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA_PATH = os.path.join(PROJECT_ROOT, 'data', 'sms_spam_collection.csv')
+MODELS_DIR = os.path.join(PROJECT_ROOT, 'models')
+MODEL_PATH = os.path.join(MODELS_DIR, 'spam_model.pkl')
+VECTORIZER_PATH = os.path.join(MODELS_DIR, 'vectorizer.pkl')
+
 MODELS = {
     'SVM': lambda: SVC(kernel='linear', class_weight='balanced'),
     'Naive Bayes': lambda: MultinomialNB(),
@@ -30,7 +36,7 @@ PRODUCTION_MODEL = 'SVM'
 
 
 def load_dataset():
-    data = pd.read_csv(os.path.join(os.path.dirname(__file__), '..', 'data', 'sms_spam_collection.csv'), encoding='latin-1')
+    data = pd.read_csv(DATA_PATH, encoding='latin-1')
     data = data[['label', 'message']]
     data['label'] = data['label'].map({'ham': 0, 'spam': 1})
     data['processed_message'] = data['message'].apply(preprocessing.preprocess_text)
@@ -67,8 +73,9 @@ def run_production(X_train, X_test, y_train, y_test, vectorizer):
     cv_scores = cross_val_score(MODELS[PRODUCTION_MODEL](), X_train, y_train, cv=5, scoring='f1')
     print(f"\n5-Fold CV F1 Score: {cv_scores.mean():.4f} (+/- {cv_scores.std():.4f})")
 
-    joblib.dump(model, os.path.join(os.path.dirname(__file__), '..', 'models', 'spam_model.pkl'))
-    joblib.dump(vectorizer, os.path.join(os.path.dirname(__file__), '..', 'models', 'vectorizer.pkl'))
+    os.makedirs(MODELS_DIR, exist_ok=True)
+    joblib.dump(model, MODEL_PATH)
+    joblib.dump(vectorizer, VECTORIZER_PATH)
     print(f'\n{PRODUCTION_MODEL} and vectorizer saved to models/')
 
 
