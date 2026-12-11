@@ -1,4 +1,4 @@
-# Spam-Detector
+﻿# Spam-Detector
 
 [🇬🇧 English](README.md) · 🇮🇷 فارسی
 
@@ -84,9 +84,9 @@ Spam-Detector را در عمل ببینید:
 
 فایل اجرایی مستقل را امتحان کنید که کاملاً آفلاین و بدون نیاز به اتصال اینترنت اجرا می‌شود:
 
-[![Download Exe](https://img.shields.io/badge/Download-Exe-blue?style=for-the-badge&logo=windows)](https://github.com/AliAminiCode/Spam-Detector/releases/tag/exe-v1.0)
+[![Download Exe](https://img.shields.io/badge/Download-Exe-blue?style=for-the-badge&logo=windows)](https://github.com/AliAminiCode/Spam-Detector/releases/tag/exe-v1.1)
 
 ## مشارکت
 باگی پیدا کردید؟ آن را در [https://github.com/AliAminiCode/Spam-Detector/issues](https://github.com/AliAminiCode/Spam-Detector/issues) گزارش دهید.
 توسعه‌دهنده: [Ali Amini](mailto:aliamini9728@gmail.com).
-تحت مجوز [MIT License](https://github.com/AliAminiCode/Spam-Detector/blob/main/LICENSE).
+تحت مجوز [MIT License](https://github.com/AliAminiCode/Spam-Detector/blob/master/LICENSE).

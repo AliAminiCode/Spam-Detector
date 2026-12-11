@@ -1,4 +1,4 @@
-# Spam-Detector
+﻿# Spam-Detector
 
 🇬🇧 English · [🇮🇷 فارسی](README.fa.md)
 
@@ -84,9 +84,9 @@ Check out Spam-Detector in action:
 
 Try the standalone executable, which runs completely offline without needing an internet connection: 
 
-[![Download Exe](https://img.shields.io/badge/Download-Exe-blue?style=for-the-badge&logo=windows)](https://github.com/AliAminiCode/Spam-Detector/releases/tag/exe-v1.0)
+[![Download Exe](https://img.shields.io/badge/Download-Exe-blue?style=for-the-badge&logo=windows)](https://github.com/AliAminiCode/Spam-Detector/releases/tag/exe-v1.1)
 
 ## Contribute
 Found a bug? Report it at [https://github.com/AliAminiCode/Spam-Detector/issues](https://github.com/AliAminiCode/Spam-Detector/issues).  
 Developed by [Ali Amini](mailto:aliamini9728@gmail.com).  
-Licensed under the [MIT License](https://github.com/AliAminiCode/Spam-Detector/blob/main/LICENSE).
+Licensed under the [MIT License](https://github.com/AliAminiCode/Spam-Detector/blob/master/LICENSE).
