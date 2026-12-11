@@ -89,4 +89,4 @@ Spam-Detector را در عمل ببینید:
 ## مشارکت
 باگی پیدا کردید؟ آن را در [https://github.com/AliAminiCode/Spam-Detector/issues](https://github.com/AliAminiCode/Spam-Detector/issues) گزارش دهید.
 توسعه‌دهنده: [Ali Amini](mailto:aliamini9728@gmail.com).
-تحت مجوز [MIT License](https://github.com/AliAminiCode/Spam-Detector/blob/master/LICENSE).
+تحت مجوز [MIT License](https://github.com/AliAminiCode/Spam-Detector/blob/main/LICENSE).

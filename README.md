@@ -89,4 +89,4 @@ Try the standalone executable, which runs completely offline without needing an 
 ## Contribute
 Found a bug? Report it at [https://github.com/AliAminiCode/Spam-Detector/issues](https://github.com/AliAminiCode/Spam-Detector/issues).  
 Developed by [Ali Amini](mailto:aliamini9728@gmail.com).  
-Licensed under the [MIT License](https://github.com/AliAminiCode/Spam-Detector/blob/master/LICENSE).
+Licensed under the [MIT License](https://github.com/AliAminiCode/Spam-Detector/blob/main/LICENSE).
