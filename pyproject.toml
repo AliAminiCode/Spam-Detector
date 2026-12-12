@@ -24,6 +24,7 @@ dev = [
     "flet-cli==0.28.3",
     "pyinstaller>=6.15.0",
     "pytest>=8.4.1",
+    "ruff>=0.17.7",
 ]
 
 [build-system]
@@ -35,3 +36,10 @@ packages = ["src/spam_detector"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+extend-exclude = ["build", "dist", "nltk_data", "scratch_*.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]

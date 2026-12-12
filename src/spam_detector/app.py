@@ -1,8 +1,9 @@
 # Author: Ali Amini |----> GitHub: https://github.com/AliAminiCode
 
-import flet as ft
 import os
 import sys
+
+import flet as ft
 
 from spam_detector import preprocessing
 from spam_detector.model_loader import load_resources

@@ -210,7 +210,10 @@ def run_exploration(X_train, X_test, y_train, y_test):
 def run_exploration_cv(texts, y, groups, cv):
     if cv == 'loo':
         skipped = sorted(SLOW_FOR_LOOCV)
-        print(f"LOOCV fits one model per message group and can take a long time. Skipping {', '.join(skipped)}; use a k-fold value for those.")
+        print(
+            "LOOCV fits one model per message group and can take a long time. "
+            f"Skipping {', '.join(skipped)}; use a k-fold value for those."
+        )
 
     results = {}
     for name in models_for_cv(cv):
@@ -247,7 +250,10 @@ def main():
     try:
         preprocessing.download_nltk_data()
     except Exception as download_err:
-        raise RuntimeError(f"Failed to download NLTK data: {str(download_err)}. Please connect to the internet and run the script again.")
+        raise RuntimeError(
+            f"Failed to download NLTK data: {str(download_err)}. "
+            "Please connect to the internet and run the script again."
+        )
     else:
         print("NLTK data downloaded successfully.")
 
