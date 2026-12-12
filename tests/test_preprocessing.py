@@ -1,4 +1,4 @@
-import preprocessing
+from spam_detector import preprocessing
 
 preprocessing.ensure_nltk_data()
 

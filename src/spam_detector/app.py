@@ -4,8 +4,8 @@ import flet as ft
 import os
 import sys
 
-import preprocessing
-from model_loader import load_resources
+from spam_detector import preprocessing
+from spam_detector.model_loader import load_resources
 
 # Filled in by init_resources() when the app starts.
 model = None
@@ -16,7 +16,7 @@ error_message = None
 def get_base_path():
     if getattr(sys, 'frozen', False):
         return sys._MEIPASS
-    return os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    return os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 
 def init_resources():
@@ -185,6 +185,10 @@ def main(page: ft.Page):
     page.update()
 
 
-if __name__ == "__main__":
+def run():
     init_resources()
     ft.app(target=main)
+
+
+if __name__ == "__main__":
+    run()

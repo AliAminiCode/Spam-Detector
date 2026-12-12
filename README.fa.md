@@ -1,4 +1,4 @@
-﻿# Spam-Detector
+# Spam-Detector
 
 [🇬🇧 English](README.md) · 🇮🇷 فارسی
 
@@ -13,40 +13,43 @@ Spam-Detector پیام‌های SMS را با استفاده از **پردازش
 - نمایش خطاها در رابط کاربری.
 
 ## نصب
-۱. کلون کردن مخزن:
+این پروژه برای مدیریت وابستگی‌ها از [uv](https://docs.astral.sh/uv/) استفاده می‌کند و به پایتون ۳.۱۲ یا بالاتر نیاز دارد (uv می‌تواند آن را برای شما نصب کند).
+
+۱. uv را طبق [راهنمای رسمی](https://docs.astral.sh/uv/getting-started/installation/) نصب کنید.
+۲. کلون کردن مخزن:
    ```bash
    git clone https://github.com/AliAminiCode/Spam-Detector.git
    cd Spam-Detector
    ```
-۲. نصب وابستگی‌ها:
+۳. نصب وابستگی‌ها (پوشه `.venv` به‌طور خودکار ساخته می‌شود):
    ```bash
-   pip install -r requirements.txt
+   uv sync
    ```
-۳. دانلود داده‌های NLTK:
+۴. دانلود داده‌های NLTK:
    ```bash
-   python -c "import nltk; nltk.download('stopwords'); nltk.download('punkt_tab')"
+   uv run python -c "import nltk; nltk.download('stopwords'); nltk.download('punkt_tab')"
    ```
 
 ## استفاده
 اجرای رابط کاربری:
 ```bash
-python src/app.py
+uv run spam-detector
 ```
 یک پیام وارد کنید (مثلاً "Win a free iPhone!" برای اسپم) تا پیش‌بینی را ببینید.
 
 برای آموزش مدل نهایی (Production) (آموزش SVM و ذخیره در `models/`):
 ```bash
-python src/train_spam_classifier.py
+uv run python -m spam_detector.train_spam_classifier
 ```
 
 برای مقایسه تمام مدل‌های پشتیبانی‌شده (SVM، Naive Bayes، Random Forest، XGBoost، KNN، Logistic Regression) بدون ذخیرهٔ هیچ خروجی‌ای:
 ```bash
-python src/train_spam_classifier.py --mode exploration
+uv run python -m spam_detector.train_spam_classifier --mode exploration
 ```
 
 برای اجرای مجموعه تست‌ها:
 ```bash
-pytest tests/
+uv run pytest
 ```
 
 ## عملکرد مدل‌ها
@@ -79,6 +82,15 @@ Spam-Detector را در عمل ببینید:
 <div align="center">
   <img src="screenshots/spam_prediction.png" alt="Spam Prediction(Light Mode)">
 </div>
+
+## ساخت فایل اجرایی
+فایل اجرایی مستقل با `flet pack` ساخته می‌شود (ویندوز) و مدل‌ها و یک نسخه محلی از داده‌های NLTK را در خود دارد:
+
+```powershell
+uv run python -c "import nltk; nltk.download('stopwords', download_dir='nltk_data'); nltk.download('punkt_tab', download_dir='nltk_data')"
+uv run flet pack src/spam_detector/__main__.py --name SpamDetector --icon assets/icon.ico --add-data "models;models" --add-data "nltk_data;nltk_data"
+```
+خروجی در `dist/SpamDetector.exe` قرار می‌گیرد.
 
 ## دانلود فایل اجرایی
 

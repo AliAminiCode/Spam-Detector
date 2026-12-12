@@ -2,8 +2,8 @@ import os
 
 import pytest
 
-import preprocessing
-from model_loader import load_resources
+from spam_detector import preprocessing
+from spam_detector.model_loader import load_resources
 
 PROJECT_ROOT = os.path.join(os.path.dirname(__file__), '..')
 

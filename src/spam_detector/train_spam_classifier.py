@@ -15,9 +15,9 @@ from sklearn.neighbors import KNeighborsClassifier
 from sklearn.svm import SVC
 from xgboost import XGBClassifier
 
-import preprocessing
+from spam_detector import preprocessing
 
-PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DATA_PATH = os.path.join(PROJECT_ROOT, 'data', 'sms_spam_collection.csv')
 MODELS_DIR = os.path.join(PROJECT_ROOT, 'models')
 MODEL_PATH = os.path.join(MODELS_DIR, 'spam_model.pkl')

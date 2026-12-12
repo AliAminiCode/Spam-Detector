@@ -1,4 +1,4 @@
-﻿# Spam-Detector
+# Spam-Detector
 
 🇬🇧 English · [🇮🇷 فارسی](README.fa.md)
 
@@ -13,40 +13,43 @@ Spam-Detector classifies SMS messages as spam or ham using **Natural Language Pr
 - Error handling displayed in the GUI.
 
 ## Installation
-1. Clone the repository:
+This project uses [uv](https://docs.astral.sh/uv/) for dependency management and requires Python 3.12 or newer (uv can install it for you).
+
+1. Install uv by following the [official instructions](https://docs.astral.sh/uv/getting-started/installation/).
+2. Clone the repository:
    ```bash
    git clone https://github.com/AliAminiCode/Spam-Detector.git
    cd Spam-Detector
    ```
-2. Install dependencies:
+3. Install dependencies (creates a local `.venv` automatically):
    ```bash
-   pip install -r requirements.txt
+   uv sync
    ```
-3. Download NLTK data:
+4. Download NLTK data:
    ```bash
-   python -c "import nltk; nltk.download('stopwords'); nltk.download('punkt_tab')"
+   uv run python -c "import nltk; nltk.download('stopwords'); nltk.download('punkt_tab')"
    ```
 
 ## Usage
 Run the GUI:
 ```bash
-python src/app.py
+uv run spam-detector
 ```
 Enter a message (e.g., "Win a free iPhone!" for spam) to see predictions.
 
 To train the production model (trains SVM and saves it to `models/`):
 ```bash
-python src/train_spam_classifier.py
+uv run python -m spam_detector.train_spam_classifier
 ```
 
 To compare all supported models (SVM, Naive Bayes, Random Forest, XGBoost, KNN, Logistic Regression) without saving any artifacts:
 ```bash
-python src/train_spam_classifier.py --mode exploration
+uv run python -m spam_detector.train_spam_classifier --mode exploration
 ```
 
 To run the test suite:
 ```bash
-pytest tests/
+uv run pytest
 ```
 
 ## Model Performance
@@ -79,6 +82,15 @@ Check out Spam-Detector in action:
 <div align="center">
   <img src="screenshots/spam_prediction.png" alt="Spam Prediction(Light Mode)">
 </div>
+
+## Building the Executable
+The standalone executable is built with `flet pack` (Windows). It bundles the models and a local copy of the NLTK data:
+
+```powershell
+uv run python -c "import nltk; nltk.download('stopwords', download_dir='nltk_data'); nltk.download('punkt_tab', download_dir='nltk_data')"
+uv run flet pack src/spam_detector/__main__.py --name SpamDetector --icon assets/icon.ico --add-data "models;models" --add-data "nltk_data;nltk_data"
+```
+The result is `dist/SpamDetector.exe`.
 
 ## Download Executable
 

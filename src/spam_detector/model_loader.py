@@ -3,7 +3,7 @@
 import os
 import joblib
 
-import preprocessing
+from spam_detector import preprocessing
 
 
 def load_resources(base_path):
