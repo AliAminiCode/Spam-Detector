@@ -47,26 +47,36 @@ To compare all supported models (SVM, Naive Bayes, Random Forest, XGBoost, KNN, 
 uv run python -m spam_detector.train_spam_classifier --mode exploration
 ```
 
+To compare all models with cross-validation instead of a single train/test split, add `--cv` (`4`, `5`, `10`, `20`, or `loo` for leave-one-out):
+```bash
+uv run python -m spam_detector.train_spam_classifier --mode exploration --cv 10
+```
+Cross-validation is leak-free: TF-IDF is fitted inside every fold, and identical messages are never split between train and test. `loo` fits one model per message and skips Random Forest and XGBoost because they would take hours. In production mode, `--cv` (default `5`) controls the cross-validation report printed for the saved model.
+
 To run the test suite:
 ```bash
 uv run pytest
 ```
 
 ## Model Performance
-Several models were trained and compared on the same TF-IDF features (unigrams + bigrams). SVM had the best F1 score and is used as the production model:
+Several models were trained and compared on the same TF-IDF features (unigrams + bigrams). SVM had the best F1 score and is used as the production model.
+
+The metrics below are the **mean of 10-fold leak-free cross-validation** (`--mode exploration --cv 10`): TF-IDF is fitted inside each fold, and identical messages are grouped so they never appear in both train and test.
 
 <div align="center">
 
 | Model               | Accuracy | Precision | Recall | F1 Score |
 |---------------------|----------|-----------|--------|----------|
-| SVM                 | 0.9839   | 0.9645    | 0.9128 | 0.9379   |
-| Naive Bayes         | 0.9713   | 0.9916    | 0.7919 | 0.8806   |
-| Random Forest       | 0.9794   | 1.0000    | 0.8456 | 0.9164   |
-| XGBoost             | 0.9758   | 0.9485    | 0.8658 | 0.9053   |
-| KNN                 | 0.9139   | 1.0000    | 0.3557 | 0.5248   |
-| Logistic Regression | 0.9776   | 0.9189    | 0.9128 | 0.9158   |
+| SVM                 | 0.9779   | 0.9222    | 0.9136 | 0.9174   |
+| Naive Bayes         | 0.9678   | 0.9958    | 0.7636 | 0.8631   |
+| Random Forest       | 0.9733   | 0.9951    | 0.8059 | 0.8898   |
+| XGBoost             | 0.9716   | 0.9548    | 0.8292 | 0.8864   |
+| KNN                 | 0.9160   | 0.9943    | 0.3763 | 0.5429   |
+| Logistic Regression | 0.9732   | 0.8868    | 0.9198 | 0.9023   |
 
 </div>
+
+SVM ranks first in F1 for every tested fold count (4, 5, 10 and 20). Results from a single 80/20 split are slightly more optimistic than these numbers because they do not account for duplicate messages shared between train and test.
 
 ## Screenshots
 Check out Spam-Detector in action:
