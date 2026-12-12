@@ -2,6 +2,8 @@
 
 [🇬🇧 English](README.md) · 🇮🇷 فارسی
 
+[![CI](https://github.com/AliAminiCode/Spam-Detector/actions/workflows/ci.yml/badge.svg)](https://github.com/AliAminiCode/Spam-Detector/actions/workflows/ci.yml)
+
 یک ابزار سبک تشخیص اسپم پیامک با پایتون که از NLP، SVM و Flet برای دسته‌بندی پیام‌ها به اسپم یا غیراسپم (ham) استفاده می‌کند.
 
 ## معرفی
@@ -51,17 +53,27 @@ uv run python -m spam_detector.train_spam_classifier --mode exploration
 ```bash
 uv run python -m spam_detector.train_spam_classifier --mode exploration --cv 10
 ```
-این اعتبارسنجی بدون نشت داده است: TF-IDF داخل هر fold آموزش می‌بیند و پیام‌های یکسان هرگز بین train و test تقسیم نمی‌شوند. گزینه `loo` برای هر پیام یک مدل آموزش می‌دهد و Random Forest و XGBoost را (به‌خاطر زمان چند ساعته) کنار می‌گذارد. در حالت production، گزینه `--cv` (پیش‌فرض `5`) گزارش اعتبارسنجی مدل ذخیره‌شده را مشخص می‌کند.
+این اعتبارسنجی گروه‌بندی‌شده است: TF-IDF فقط روی داده‌های آموزشی هر fold آموزش می‌بیند و پیام‌های یکسان همیشه در یک fold می‌مانند، پس هیچ پیامی هم در train و هم در test نمی‌آید. گزینه `loo` برای هر پیام یک مدل آموزش می‌دهد و Random Forest و XGBoost را (به‌خاطر زمان چند ساعته) کنار می‌گذارد. در حالت production، گزینه `--cv` (پیش‌فرض `5`) گزارش اعتبارسنجی مدل ذخیره‌شده را مشخص می‌کند.
 
 برای اجرای مجموعه تست‌ها:
 ```bash
 uv run pytest
 ```
 
+برای بررسی سبک کد با [Ruff](https://docs.astral.sh/ruff/):
+```bash
+uv run ruff check .
+```
+
+## دیتاست
+مدل روی [SMS Spam Collection](https://archive.ics.uci.edu/dataset/228/sms+spam+collection) (Almeida و Gómez Hidalgo، ۲۰۱۱) آموزش داده شده است: ۵٬۵۷۲ پیامک انگلیسی (۷۴۷ اسپم و ۴٬۸۲۵ ham) که از [آینهٔ Kaggle](https://www.kaggle.com/datasets/uciml/sms-spam-collection-dataset) دانلود شده. مجوز دیتاست [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) و مجوز کد MIT است. پیام‌ها بیشتر پیامک‌های بریتانیایی و سنگاپوری دههٔ ۲۰۰۰ هستند، پس مدل ممکن است روی سبک پیام‌رسانی امروز خوب تعمیم پیدا نکند.
+
+ارجاع: Almeida, T. & Hidalgo, J. (2011). *SMS Spam Collection* [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5CC84
+
 ## عملکرد مدل‌ها
 چند مدل مختلف با استفاده از ویژگی‌های یکسان TF-IDF (تک‌واژه‌ها + دوواژه‌ها) آموزش داده و مقایسه شدند. مدل SVM بهترین امتیاز F1 را داشت و به‌عنوان مدل نهایی (production) مورد استفاده قرار می‌گیرد.
 
-معیارهای زیر **میانگین نتایج اعتبارسنجی متقاطع ۱۰-fold بدون نشت داده** هستند (`--mode exploration --cv 10`): TF-IDF داخل هر fold آموزش می‌بیند و پیام‌های یکسان در یک گروه قرار می‌گیرند تا هرگز هم در train و هم در test ظاهر نشوند.
+معیارهای زیر **میانگین نتایج اعتبارسنجی متقاطع گروه‌بندی‌شدهٔ ۱۰-fold** هستند (`--mode exploration --cv 10`): TF-IDF فقط روی داده‌های آموزشی هر fold آموزش می‌بیند و پیام‌های یکسان در یک گروه قرار می‌گیرند تا هرگز هم در train و هم در test ظاهر نشوند. پیام‌های تقریباً مشابه گروه‌بندی نمی‌شوند و پیش‌پردازش هم روی همین foldها تنظیم شده است، پس عملکرد واقعی ممکن است کمی پایین‌تر باشد.
 
 <div align="center">
 
@@ -106,7 +118,7 @@ uv run flet pack src/spam_detector/__main__.py --name SpamDetector --icon assets
 
 فایل اجرایی مستقل را امتحان کنید که کاملاً آفلاین و بدون نیاز به اتصال اینترنت اجرا می‌شود:
 
-[![Download Exe](https://img.shields.io/badge/Download-Exe-blue?style=for-the-badge&logo=windows)](https://github.com/AliAminiCode/Spam-Detector/releases/tag/exe-v1.1)
+[![Download Exe](https://img.shields.io/badge/Download-Exe-blue?style=for-the-badge&logo=windows)](https://github.com/AliAminiCode/Spam-Detector/releases/tag/exe-v1.2)
 
 ## مشارکت
 باگی پیدا کردید؟ آن را در [https://github.com/AliAminiCode/Spam-Detector/issues](https://github.com/AliAminiCode/Spam-Detector/issues) گزارش دهید.

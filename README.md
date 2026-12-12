@@ -2,6 +2,8 @@
 
 🇬🇧 English · [🇮🇷 فارسی](README.fa.md)
 
+[![CI](https://github.com/AliAminiCode/Spam-Detector/actions/workflows/ci.yml/badge.svg)](https://github.com/AliAminiCode/Spam-Detector/actions/workflows/ci.yml)
+
 A lightweight Python-based SMS spam detector using NLP, SVM, and Flet for spam/ham classification.
 
 ## Overview
@@ -51,17 +53,27 @@ To compare all models with cross-validation instead of a single train/test split
 ```bash
 uv run python -m spam_detector.train_spam_classifier --mode exploration --cv 10
 ```
-Cross-validation is leak-free: TF-IDF is fitted inside every fold, and identical messages are never split between train and test. `loo` fits one model per message and skips Random Forest and XGBoost because they would take hours. In production mode, `--cv` (default `5`) controls the cross-validation report printed for the saved model.
+Cross-validation is grouped: TF-IDF is fitted only on each fold's training data, and identical messages always stay in the same fold, so none appears in both train and test. `loo` fits one model per message and skips Random Forest and XGBoost because they would take hours. In production mode, `--cv` (default `5`) controls the cross-validation report printed for the saved model.
 
 To run the test suite:
 ```bash
 uv run pytest
 ```
 
+To check code style with [Ruff](https://docs.astral.sh/ruff/):
+```bash
+uv run ruff check .
+```
+
+## Dataset
+Trained on the [SMS Spam Collection](https://archive.ics.uci.edu/dataset/228/sms+spam+collection) (Almeida & Gómez Hidalgo, 2011): 5,572 English SMS messages (747 spam, 4,825 ham), downloaded from the [Kaggle mirror](https://www.kaggle.com/datasets/uciml/sms-spam-collection-dataset). The dataset is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and the code under MIT. The messages are mostly UK and Singapore SMS from the 2000s, so the model may not generalize to modern messaging styles.
+
+Citation: Almeida, T. & Hidalgo, J. (2011). *SMS Spam Collection* [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5CC84
+
 ## Model Performance
 Several models were trained and compared on the same TF-IDF features (unigrams + bigrams). SVM had the best F1 score and is used as the production model.
 
-The metrics below are the **mean of 10-fold leak-free cross-validation** (`--mode exploration --cv 10`): TF-IDF is fitted inside each fold, and identical messages are grouped so they never appear in both train and test.
+The metrics below are the **mean of 10-fold grouped cross-validation** (`--mode exploration --cv 10`): TF-IDF is fitted only on each fold's training data, and identical messages are grouped so they never appear in both train and test. Near-duplicate messages are not grouped and the preprocessing was tuned on the same folds, so real-world performance may be slightly lower.
 
 <div align="center">
 
@@ -106,7 +118,7 @@ The result is `dist/SpamDetector.exe`.
 
 Try the standalone executable, which runs completely offline without needing an internet connection: 
 
-[![Download Exe](https://img.shields.io/badge/Download-Exe-blue?style=for-the-badge&logo=windows)](https://github.com/AliAminiCode/Spam-Detector/releases/tag/exe-v1.1)
+[![Download Exe](https://img.shields.io/badge/Download-Exe-blue?style=for-the-badge&logo=windows)](https://github.com/AliAminiCode/Spam-Detector/releases/tag/exe-v1.2)
 
 ## Contribute
 Found a bug? Report it at [https://github.com/AliAminiCode/Spam-Detector/issues](https://github.com/AliAminiCode/Spam-Detector/issues).  
