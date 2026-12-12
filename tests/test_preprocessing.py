@@ -3,10 +3,19 @@ from spam_detector import preprocessing
 preprocessing.ensure_nltk_data()
 
 
-def test_preprocess_removes_stopwords():
-    result = preprocessing.preprocess_text("this is a message about the weather")
-    assert "is" not in result.split()
-    assert "the" not in result.split()
+def test_preprocess_keeps_stopwords():
+    assert "me" in preprocessing.preprocess_text("call me now").split()
+
+
+def test_preprocess_replaces_phone_numbers():
+    words = preprocessing.preprocess_text("ring 02073162414 now").split()
+    assert "phonenum" in words
+    assert "02073162414" not in words
+
+
+def test_preprocess_replaces_currency_symbols():
+    words = preprocessing.preprocess_text("win £250 now").split()
+    assert any(w.startswith("currenc") for w in words)
 
 
 def test_preprocess_stems_words():

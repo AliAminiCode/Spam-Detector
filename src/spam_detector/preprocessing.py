@@ -1,12 +1,20 @@
 # Author: Ali Amini |----> GitHub: https://github.com/AliAminiCode
 
 import functools
+import re
 
 import nltk
 from nltk.corpus import stopwords
 from nltk.stem import PorterStemmer
 
 stemmer = PorterStemmer()
+
+# Order matters: long digit runs first, then pence prices, then 5-digit short codes.
+PHONE_RE = re.compile(r'\b\d{7,}\b')
+PENCE_RE = re.compile(r'\b\d+(?:\.\d+)?p(?:pmsg|pm|/(?:msg|min|txt|text|sms))?\b')
+SHORTCODE_RE = re.compile(r'\b\d{5}\b')
+CURRENCY_RE = re.compile(r'å£|[£$€]')
+TOKEN_RE = re.compile(r'[a-z0-9]+')
 
 
 def add_nltk_path(path):
@@ -36,7 +44,13 @@ def download_nltk_data():
 
 
 def preprocess_text(text):
-    stop_words = get_stop_words()
-    words = nltk.word_tokenize(text.lower())
-    words = [stemmer.stem(word) for word in words if word.isalnum() and word not in stop_words]
-    return ' '.join(words)
+    """Lowercase, normalize numbers/prices/currency into placeholder tokens, tokenize and stem.
+
+    Stopwords are kept on purpose: words like "me" and "you" are a strong ham signal.
+    """
+    text = text.lower().replace("'", "")
+    text = PHONE_RE.sub(' phonenum ', text)
+    text = PENCE_RE.sub(' pencetoken ', text)
+    text = SHORTCODE_RE.sub(' shortcode ', text)
+    text = CURRENCY_RE.sub(' currency ', text)
+    return ' '.join(stemmer.stem(word) for word in TOKEN_RE.findall(text))

@@ -6,7 +6,7 @@ A lightweight Python-based SMS spam detector using NLP, SVM, and Flet for spam/h
 
 ## Overview
 Spam-Detector classifies SMS messages as spam or ham using **Natural Language Processing (NLP)** for text preprocessing, a **Support Vector Machine (SVM)** for machine learning-based classification, and a **Flet** GUI for user interaction. It offers a simple interface with theme switching and a standalone executable for offline use. Key features:
-- **NLP**: Tokenization, stemming, and stopword removal for message preprocessing.
+- **NLP**: Tokenization, stemming, and normalization of phone numbers, prices, and currency symbols for message preprocessing.
 - **SVM**: Accurate spam/ham classification using a trained model.
 - **Flet GUI**: User-friendly interface for instant predictions with light/dark theme support.
 - Offline support with bundled models and NLTK data.
@@ -67,16 +67,16 @@ The metrics below are the **mean of 10-fold leak-free cross-validation** (`--mod
 
 | Model               | Accuracy | Precision | Recall | F1 Score |
 |---------------------|----------|-----------|--------|----------|
-| SVM                 | 0.9779   | 0.9222    | 0.9136 | 0.9174   |
-| Naive Bayes         | 0.9678   | 0.9958    | 0.7636 | 0.8631   |
-| Random Forest       | 0.9733   | 0.9951    | 0.8059 | 0.8898   |
-| XGBoost             | 0.9716   | 0.9548    | 0.8292 | 0.8864   |
-| KNN                 | 0.9160   | 0.9943    | 0.3763 | 0.5429   |
-| Logistic Regression | 0.9732   | 0.8868    | 0.9198 | 0.9023   |
+| SVM                 | 0.9883   | 0.9732    | 0.9387 | 0.9555   |
+| Naive Bayes         | 0.9800   | 0.9955    | 0.8541 | 0.9182   |
+| Random Forest       | 0.9847   | 0.9940    | 0.8922 | 0.9399   |
+| XGBoost             | 0.9842   | 0.9794    | 0.9008 | 0.9380   |
+| KNN                 | 0.9198   | 1.0000    | 0.4015 | 0.5700   |
+| Logistic Regression | 0.9876   | 0.9657    | 0.9417 | 0.9534   |
 
 </div>
 
-SVM ranks first in F1 for every tested fold count (4, 5, 10 and 20). Results from a single 80/20 split are slightly more optimistic than these numbers because they do not account for duplicate messages shared between train and test.
+SVM has the best mean F1, although its margin over Logistic Regression (0.9555 vs 0.9534) is well within the fold-to-fold variation (about ±0.02). Results from a single 80/20 split tend to be slightly more optimistic than cross-validated numbers because they do not account for duplicate messages shared between train and test.
 
 ## Screenshots
 Check out Spam-Detector in action:
