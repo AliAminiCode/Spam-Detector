@@ -18,6 +18,7 @@ dependencies = [
 
 [project.scripts]
 spam-detector = "spam_detector.app:run"
+spam-check = "spam_detector.cli:main"
 
 [dependency-groups]
 dev = [

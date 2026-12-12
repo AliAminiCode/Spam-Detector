@@ -1,0 +1,38 @@
+name: Classify message
+
+on:
+  workflow_dispatch:
+    inputs:
+      message:
+        description: "SMS message to classify"
+        required: true
+        type: string
+
+jobs:
+  classify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --locked
+
+      - name: Download NLTK data
+        run: uv run python -c "import nltk; nltk.download('stopwords'); nltk.download('punkt_tab')"
+
+      - name: Classify
+        env:
+          # Passed through an environment variable (not inlined in the script) so the text cannot inject commands.
+          MESSAGE: ${{ inputs.message }}
+        run: |
+          uv run spam-check --verbose -- "$MESSAGE" | tee result.txt
+          {
+            echo '### Prediction'
+            echo '```'
+            cat result.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

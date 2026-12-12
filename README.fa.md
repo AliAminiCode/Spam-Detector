@@ -39,6 +39,12 @@ uv run spam-detector
 ```
 یک پیام وارد کنید (مثلاً "Win a free iPhone!" برای اسپم) تا پیش‌بینی را ببینید.
 
+برای دسته‌بندی یک پیام از خط فرمان:
+```bash
+uv run spam-check "Win a free iPhone!"
+```
+خروجی `SPAM` یا `HAM` است؛ با `--verbose` متن پیش‌پردازش‌شده و امتیاز SVM هم نمایش داده می‌شود. همین بررسی در GitHub از مسیر **Actions ← Classify message ← Run workflow** هم در دسترس است.
+
 برای آموزش مدل نهایی (Production) (آموزش SVM و ذخیره در `models/`):
 ```bash
 uv run python -m spam_detector.train_spam_classifier
